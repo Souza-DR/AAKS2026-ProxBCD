@@ -1,0 +1,28 @@
+# Runs of the experiments of the article: ProxBCD (q = 20) and ProxGrad (q = 1) on the record design.
+#
+#   julia --startup-file=no --project=. experiments/run.jl <plan> [name] [part] [nparts]
+#
+# plan = record  record round: record_tasks() (456 instances, 19 200 tasks, 38 400 runs),
+#                eps_rel = 1e-4, work ≤ 5e4, at most 3600 s per run
+#      | pilot   one starting point per instance of the small size (96 tasks), same parameters
+# name = CSV prefix (default: the plan); with nparts > 1 the files are
+# results/<name>_part<part>.{csv,meta.txt} and this process runs the tasks i with mod1(i, nparts) == part.
+using ProxBCD
+
+plan = length(ARGS) >= 1 ? ARGS[1] : "pilot"
+name = length(ARGS) >= 2 ? ARGS[2] : plan
+part = length(ARGS) >= 3 ? parse(Int, ARGS[3]) : 1
+nparts = length(ARGS) >= 4 ? parse(Int, ARGS[4]) : 1
+nparts > 1 && (name = name * "_part$part")     # one CSV per process (no concurrent appends)
+
+# Budgets are deterministic (work, in full-pass units), so that the two methods of a task stay
+# comparable across loads; max_time is only a safety net.
+const BASE = ProxBCDOptions(max_work=5e4, max_time=3600.0)
+const EPS_REL = 1e-4
+tasks = plan == "record" ? record_tasks() :
+        plan == "pilot" ? record_tasks(; seeds=1, starts=1, sizes=:small) :
+        throw(ArgumentError("unknown plan $plan"))
+
+run_one((family=:linpow, n=100, version=:V1, overlap=0.0), 1, "ProxBCD"; base=ProxBCDOptions(max_iter=5))  # compile
+run_plan(tasks; name=name, outdir=normpath(joinpath(@__DIR__, "..", "results")), base=BASE, eps_rel=EPS_REL,
+         part=part, nparts=nparts)
