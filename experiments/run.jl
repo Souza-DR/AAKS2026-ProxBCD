@@ -4,7 +4,8 @@
 #
 # plan = record  record round: record_tasks() (456 instances, 19 200 tasks, 38 400 runs),
 #                eps_rel = 1e-4, work ≤ 5e4, at most 3600 s per run
-#      | pilot   one starting point per instance of the small size (96 tasks), same parameters
+#      | pilot   one starting point per configuration and version of the small size (48 tasks, 96 runs),
+#                same parameters
 # name = CSV prefix (default: the plan); with nparts > 1 the files are
 # results/<name>_part<part>.{csv,meta.txt} and this process runs the tasks i with mod1(i, nparts) == part.
 using ProxBCD
