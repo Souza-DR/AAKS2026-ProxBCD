@@ -24,6 +24,11 @@ tasks = plan == "record" ? record_tasks() :
         plan == "pilot" ? record_tasks(; seeds=1, starts=1, sizes=:small) :
         throw(ArgumentError("unknown plan $plan"))
 
-run_one((family=:linpow, n=100, version=:V1, overlap=0.0), 1, "ProxBCD"; base=ProxBCDOptions(max_iter=5))  # compile
+# Warm-up, not recorded: one small run of each type of problem (SepPower, LpReg, FF1) with each
+# version of h and each method, so that no measured time includes compilation.
+for spec in ((family=:holder3, n=100), (family=:linpow, n=100, overlap=0.0), (family=:ff1, n=100)),
+    v in (:V1, :V2box, :V2l1), method in METHODS
+    run_one(merge(spec, (version=v,)), 1, method; eps_rel=EPS_REL, base=ProxBCDOptions(max_work=5e4, max_time=10.0))
+end
 run_plan(tasks; name=name, outdir=normpath(joinpath(@__DIR__, "..", "results")), base=BASE, eps_rel=EPS_REL,
          part=part, nparts=nparts)
