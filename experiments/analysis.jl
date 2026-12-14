@@ -76,13 +76,16 @@ const HEAD = "| group | instances with a start solved by both / all | solved Pro
              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"
 
 # Performance profile (Dolan–Moré): problem = (instance, start), cost = work, failure = Inf.
-function profile_lines(io, label, is)
+function profile_ratios(is)
     probs = [(i, k) for i in is for k in starts[i]]
     T = [(r = run(i, k, v); ok(r) ? work(r) : Inf) for (i, k) in probs, v in MV]
-    np = size(T, 1)
-    R = [T[p, s] / minimum(T[p, :]) for p in 1:np, s in eachindex(MV)]
-    fin = filter(isfinite, R)
-    τmax = 2.0^max(1, ceil(log2(maximum(fin))))
+    return [T[p, s] / minimum(T[p, :]) for p in axes(T, 1), s in eachindex(MV)]
+end
+profile_taumax(is) = 2.0^max(1, ceil(log2(maximum(filter(isfinite, profile_ratios(is))))))
+# τmax: right end of the axis; the panels of one figure share it (see `profile_figure`).
+function profile_lines(io, label, is, τmax)
+    R = profile_ratios(is)
+    np = size(R, 1)
     grid = unique(vcat(1.0, exp.(range(0, log(τmax); length=400))))
     println(io, "% group ", label, ": problems ", np, "; tau max ", τmax)
     for (s, v) in enumerate(MV)
@@ -97,6 +100,13 @@ function profile_lines(io, label, is)
         out[end][1] < τmax && push!(out, (τmax, out[end][2]))
         println(io, "\\addplot[const plot, ", v == ALG ? "black, thick" : "blue, thick, dashed", "] coordinates {",
                 join([@sprintf("(%.4g,%.4f)", x, y) for (x, y) in out], " "), "};")
+    end
+end
+# One figure: panels (label, instances) drawn with the same axis, the largest τmax among them.
+function profile_figure(io, panels)
+    τmax = maximum(profile_taumax(is) for (_, is) in panels)
+    for (label, is) in panels
+        profile_lines(io, label, is, τmax)
     end
 end
 
@@ -143,11 +153,64 @@ open(joinpath(RES, NAME * ".summary.md"), "w") do io
         println(io, line("p = " * p * ", " * v, sel(i -> class(i) == "coupled lp" && KV[i]["p"] == p && version(i) == v)))
     end
 
+    println(io, "\n## Coupled lp without lp_blockdiag (lp_sparse and lp_dense), by version and by exponent p\n\n", HEAD)
+    nobd(i) = class(i) == "coupled lp" && family(i) != "lp_blockdiag"
+    for v in versions
+        println(io, line("without lp_blockdiag, " * v, sel(i -> nobd(i) && version(i) == v)))
+    end
+    for p in ("1.5", "2.0"), v in versions
+        println(io, line("without lp_blockdiag, p = " * p * ", " * v, sel(i -> nobd(i) && KV[i]["p"] == p && version(i) == v)))
+    end
+    for p in ("1.5", "2.0")
+        println(io, line("without lp_blockdiag, p = " * p * ", all versions", sel(i -> nobd(i) && KV[i]["p"] == p)))
+    end
+
+    println(io, "\n## Absolute costs: medians over the pairs (instance, starting point) solved by both methods\n")
+    println(io, "| group | pairs | work ProxBCD | work ProxGrad | iterations ProxBCD | iterations ProxGrad | CPU time ProxBCD (s) | CPU time ProxGrad (s) |")
+    println(io, "| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for c in classes, v in versions
+        prs = [(i, k) for i in sel(i -> class(i) == c && version(i) == v) for k in both(i)]
+        isempty(prs) && continue
+        med(col, m) = median([num(run(i, k, m), col) for (i, k) in prs])
+        println(io, "| ", c, ", ", v, " | ", length(prs), " | ", @sprintf("%.0f", med("work", ALG)), " | ", @sprintf("%.0f", med("work", NOB)),
+                " | ", @sprintf("%.0f", med("iterations", ALG)), " | ", @sprintf("%.0f", med("iterations", NOB)),
+                " | ", @sprintf("%.1f", med("elapsed", ALG)), " | ", @sprintf("%.1f", med("elapsed", NOB)), " |")
+    end
+
     println(io, "\n## Points where F is evaluated per iteration (solved runs)\n")
     for v in MV
         e = [num(r, "evals") / num(r, "iterations") for r in rows if r["method"] == v && ok(r) && num(r, "iterations") > 0]
         println(io, "- ", v, ": median ", @sprintf("%.3f", median(e)), ", 95% ", @sprintf("%.3f", quantile(e, 0.95)),
                 ", max ", @sprintf("%.3f", maximum(e)), " (", length(e), " runs)")
+    end
+
+    println(io, "\n## Trial points rejected by the line search (solved runs)\n")
+    for v in MV
+        rs = [r for r in rows if r["method"] == v && ok(r) && num(r, "iterations") > 0]
+        rej = [num(r, "backtracks") / num(r, "trials") for r in rs]
+        bpi = [num(r, "backtracks") / num(r, "iterations") for r in rs]
+        println(io, "- ", v, ": rejected ÷ tested, median ", @sprintf("%.3f", median(rej)), ", 5% ", @sprintf("%.3f", quantile(rej, 0.05)),
+                ", 95% ", @sprintf("%.3f", quantile(rej, 0.95)), "; rejected per iteration, median ", @sprintf("%.3f", median(bpi)),
+                " (", length(rs), " runs)")
+    end
+
+    println(io, "\n## Subproblems flagged as inexact (duality gap above 1e-10 of its scale and above 100 times its rounding level)\n")
+    println(io, "| family, version, method | runs with a flagged subproblem | of which solved | largest number of flagged subproblems in a run | largest share of the subproblems of a run |")
+    println(io, "| --- | --- | --- | --- | --- |")
+    flagged = [r for r in rows if num(r, "sub_inexact") > 0]
+    for key in sort(unique((fam(r["instance"]), version(r["instance"]), r["method"]) for r in flagged))
+        rs = [r for r in flagged if (fam(r["instance"]), version(r["instance"]), r["method"]) == key]
+        println(io, "| ", join(key, ", "), " | ", length(rs), " | ", count(ok, rs), " | ", @sprintf("%.0f", maximum(num(r, "sub_inexact") for r in rs)),
+                " | ", @sprintf("%.2g", maximum(num(r, "sub_inexact") / (num(r, "sub_block") + num(r, "sub_full")) for r in rs)), " |")
+    end
+    println(io, "\nRuns with a flagged subproblem: ", length(flagged), " of ", length(rows), ", ", count(ok, flagged), " of them solved.")
+
+    println(io, "\n## Runs stopped by the line search (status linesearch)\n")
+    println(io, "| instance | starting point | method | criticality at the final point ÷ ε | iterations | work |")
+    println(io, "| --- | --- | --- | --- | --- | --- |")
+    for r in sort([r for r in rows if r["status"] == "linesearch"]; by=r -> (r["instance"], parse(Int, r["start"]), r["method"]))
+        println(io, "| ", r["instance"], " | ", r["start"], " | ", r["method"], " | ", @sprintf("%.0f", num(r, "crit_final") / num(r, "epsilon")),
+                " | ", @sprintf("%.0f", num(r, "iterations")), " | ", @sprintf("%.0f", work(r)), " |")
     end
 
     println(io, "\n## Steps along d^k (Step 6) of ProxBCD\n")
@@ -205,13 +268,9 @@ open(joinpath(RES, NAME * ".summary.md"), "w") do io
     println(io, "- CPU hours: ", @sprintf("%.1f", sum(num(r, "elapsed") for r in rows) / 3600))
 end
 open(joinpath(RES, NAME * "_pp.tex"), "w") do io
-    profile_lines(io, "all", insts)
-    for v in versions
-        profile_lines(io, v, sel(i -> version(i) == v))
-    end
-    for v in versions
-        profile_lines(io, "coupled lp, " * v, sel(i -> class(i) == "coupled lp" && version(i) == v))
-    end
+    profile_figure(io, [("all", insts)])
+    profile_figure(io, [(v, sel(i -> version(i) == v)) for v in versions])
+    profile_figure(io, [("coupled lp, " * v, sel(i -> class(i) == "coupled lp" && version(i) == v)) for v in versions])
 end
 print(read(joinpath(RES, NAME * ".summary.md"), String))
 for l in eachline(joinpath(RES, NAME * "_pp.tex"))
