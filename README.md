@@ -1,33 +1,26 @@
 # ProxBCD
 
-[![Documentação](https://img.shields.io/badge/docs-pt-blue.svg)](https://souza-dr.github.io/AAKS2026-ProxBCD/)
+[![Documentation](https://img.shields.io/badge/docs-en-blue.svg)](https://souza-dr.github.io/AAKS2026-ProxBCD/)
 
-Implementação em Julia do método de descida por blocos proximal multiobjetivo (ProxBCD) para
-problemas compostos F = f + h, com f de gradiente Hölder contínuo e h convexa, e os
-experimentos numéricos do artigo de Amaral, Assunção, Krulikovski e Souza.
+Code and results of the numerical experiments of the article by Amaral, Assunção, Krulikovski and
+Souza, which proposes the multiobjective proximal block coordinate descent method (ProxBCD) for
+composite problems F = f + h, with f having a Hölder continuous gradient and h convex.
 
-A [documentação](https://souza-dr.github.io/AAKS2026-ProxBCD/) descreve o algoritmo e o código, os
-problemas de teste, os arquivos de resultados e de onde sai cada número do artigo.
+The [documentation](https://souza-dr.github.io/AAKS2026-ProxBCD/) describes the algorithm and the
+code, the test problems, the result files and where each number of the article comes from.
 
-## Instalação
-
-```julia
-using Pkg
-Pkg.add(url="https://github.com/Souza-DR/AAKS2026-ProxBCD")
-```
-
-## Reproduzir os experimentos
+## Reproducing the experiments
 
 ```
 git clone https://github.com/Souza-DR/AAKS2026-ProxBCD
 cd AAKS2026-ProxBCD
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=. experiments/analysis.jl record      # tabelas e perfis a partir de results/
-julia --project=. experiments/illustration.jl         # ilustração em R²
+julia --project=. experiments/analysis.jl record      # tables and profiles from results/
+julia --project=. experiments/illustration.jl         # illustration in R²
 ```
 
-Rodar de novo as 38 400 execuções: ver [Como rodar](https://souza-dr.github.io/AAKS2026-ProxBCD/experimentos/rodar.html).
+Running the 38 400 runs again: see [Running the experiments](https://souza-dr.github.io/AAKS2026-ProxBCD/usage/running.html).
 
-## Licença
+## License
 
-MIT (ver `LICENSE`).
+MIT (see `LICENSE`).

@@ -1,6 +1,6 @@
-# Referência da API
+# API reference
 
-## Algoritmo
+## Algorithm
 
 ```@docs
 proxbcd
@@ -9,7 +9,7 @@ ProxBCDResult
 criticality
 ```
 
-## Parte convexa ``h``
+## Convex part ``h``
 
 ```@docs
 HTerm
@@ -21,7 +21,7 @@ project_box
 in_box
 ```
 
-## Subproblemas
+## Subproblems
 
 ```@docs
 solve_subproblem
@@ -29,7 +29,7 @@ SubSolution
 min_norm_weights
 ```
 
-## Parte suave ``f``
+## Smooth part ``f``
 
 ```@docs
 ProxBCD.SmoothPart
@@ -45,7 +45,7 @@ fvalues
 holder
 ```
 
-## Problemas de teste
+## Test problems
 
 ```@docs
 SepPower
@@ -61,7 +61,7 @@ scale_blocks
 even_partition
 ```
 
-## Experimentos
+## Experiments
 
 ```@docs
 METHODS
@@ -73,7 +73,7 @@ run_plan
 read_rows
 ```
 
-## Módulo
+## Module
 
 ```@docs
 ProxBCD

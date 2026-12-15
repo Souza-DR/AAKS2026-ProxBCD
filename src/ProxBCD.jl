@@ -7,8 +7,8 @@ multiobjective problem
     min F(x) = (f_1(x) + h_1(x), …, f_m(x) + h_m(x)),
 
 with `f_j` differentiable with Hölder continuous gradient and `h_j` convex, possibly nonsmooth and
-extended-valued. The package also holds the test problems and the experiment runner of the article.
-Standard library only.
+extended-valued. Code of the numerical experiments of the article: the method, the test problems
+and the experiment runner.
 """
 module ProxBCD
 

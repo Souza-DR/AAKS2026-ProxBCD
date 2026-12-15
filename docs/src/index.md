@@ -1,32 +1,59 @@
 # ProxBCD
 
-`ProxBCD` é a implementação em Julia do método de descida por blocos proximal multiobjetivo
-(ProxBCD, Algoritmo 1 do artigo) para o problema composto
+ProxBCD is a block coordinate descent method for the composite multiobjective problem
 
 ```math
-\min_{x\in\mathbb{R}^n} F(x) = \bigl(f_1(x) + h_1(x), \dots, f_m(x) + h_m(x)\bigr),
+\min_{x\in\mathbb{R}^n} F(x) = \bigl(f_1(x) + h_1(x),\ \dots,\ f_m(x) + h_m(x)\bigr),
 ```
 
-em que cada ``f_j`` é diferenciável com gradiente Hölder contínuo e cada ``h_j`` é convexa,
-própria e semicontínua inferiormente, possivelmente não suave e com valores estendidos. O
-repositório reúne também os geradores dos problemas de teste, os scripts que rodam os experimentos
-numéricos do artigo e analisam os resultados, e os resultados de todas as execuções.
+where each ``f_j`` is differentiable with Hölder continuous gradient and each ``h_j`` is convex,
+possibly nonsmooth and extended-valued; convex constraints enter ``h_j`` as the indicator function
+of a set. The method takes steps in blocks of variables, each of which decreases all the objectives
+simultaneously. Since, with several objectives, a point that is critical in every block is not
+necessarily Pareto critical, stopping is decided by a full-space step, which also serves as a
+search direction. The method finds an ``\varepsilon``-Pareto critical point in
+``O(\varepsilon^{-(1+\beta)/\beta})`` iterations and evaluations of ``F``, where ``\beta`` is the
+smallest Hölder exponent of the gradients.
 
-## Conteúdo
+This repository contains the Julia implementation of the method, the test problems, the scripts of
+the numerical experiments of the article and the results of all runs.
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/` | o pacote: termo convexo ``h``, subproblemas, problemas de teste, o algoritmo e o executor dos experimentos |
-| `test/` | testes do pacote |
-| `experiments/` | scripts que rodam a rodada do artigo, analisam os resultados e geram a ilustração em ``\mathbb{R}^2`` |
-| `results/` | os arquivos produzidos por esses scripts |
-| `docs/` | esta documentação |
+!!! tip "In a hurry?"
+    The [Quick start](@ref quickstart) sets up the environment and solves a problem in a few lines.
+    To reproduce the numbers of the article, go to [Running the experiments](@ref running).
 
-## Por onde começar
+## Contents
 
-- [Instalação e uso](instalacao.md): instalar e resolver um problema.
-- [Algoritmo 1 e o código](metodo/algoritmo.md): cada passo do algoritmo e onde ele está no código.
-- [Como rodar](experimentos/rodar.md) e [Números do artigo](experimentos/artigo.md): reproduzir a
-  seção de experimentos.
+**Theory**
 
-O pacote usa só a biblioteca padrão do Julia.
+- [The problem](@ref problem): formulation, Pareto optimality and criticality, the Hölder
+  assumption and one source of the nonsmooth part (robust optimization).
+- [Blocks of variables](@ref blocks): why blocks, and why blockwise criticality does not imply
+  Pareto criticality.
+- [The method](@ref method): the subproblems, approximate criticality and Algorithm 1.
+- [Guarantees](@ref guarantees): well-definedness and complexity in iterations and in evaluations
+  of ``F``.
+- [Subproblems](@ref subproblems): the dual formulation and the solvers.
+
+**Experiments**
+
+- [Test problems](@ref test-problems): the families and the versions of ``h``.
+- [Design of the experiments](@ref design): the questions, the methods compared and the cost
+  measure.
+- [Numbers of the article](@ref paper) and [Results](results.md).
+
+**Usage and reproduction**
+
+- [Quick start](@ref quickstart), [Algorithm 1 and the code](@ref code),
+  [Running the experiments](@ref running), [Result files](@ref files).
+- [API reference](api.md) and [References](references.md).
+
+## Repository contents
+
+| Folder | What it holds |
+| ---: | :--- |
+| `src/` | the `ProxBCD` module: convex term ``h``, subproblems, test problems, the algorithm and the experiment runner |
+| `test/` | tests of the code in `src/` |
+| `experiments/` | scripts that run the record round of the article, analyze the results and generate the illustration in ``\mathbb{R}^2`` |
+| `results/` | the files produced by these scripts |
+| `docs/` | this documentation |

@@ -1,4 +1,5 @@
 Manifest.toml
 docs/build/
 logs/
-docs/src/resultados.md
+docs/src/results.md
+docs/src/assets/trajectories.svg
