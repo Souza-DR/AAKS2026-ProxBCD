@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the article below."
+title: "ProxBCD: code and numerical experiments of the article A Proximal Block Coordinate Descent Method for Composite Multiobjective Optimization in the Hölder Setting"
+type: software
+license: MIT
+repository-code: "https://github.com/Souza-DR/AAKS2026-ProxBCD"
+url: "https://souza-dr.github.io/AAKS2026-ProxBCD/"
+authors:
+  - family-names: Amaral
+    given-names: V. S.
+    orcid: "https://orcid.org/0000-0002-3912-4049"
+  - family-names: Assunção
+    given-names: P. B.
+    orcid: "https://orcid.org/0000-0002-6824-0049"
+  - family-names: Krulikovski
+    given-names: E. H. M.
+    orcid: "https://orcid.org/0000-0002-3374-9232"
+  - family-names: Souza
+    given-names: D. R.
+    orcid: "https://orcid.org/0000-0002-1786-1005"
+preferred-citation:
+  type: article
+  title: "A Proximal Block Coordinate Descent Method for Composite Multiobjective Optimization in the Hölder Setting"
+  authors:
+    - family-names: Amaral
+      given-names: V. S.
+      orcid: "https://orcid.org/0000-0002-3912-4049"
+    - family-names: Assunção
+      given-names: P. B.
+      orcid: "https://orcid.org/0000-0002-6824-0049"
+    - family-names: Krulikovski
+      given-names: E. H. M.
+      orcid: "https://orcid.org/0000-0002-3374-9232"
+    - family-names: Souza
+      given-names: D. R.
+      orcid: "https://orcid.org/0000-0002-1786-1005"
+  journal: "arXiv preprint arXiv:2612.21058"
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.21058"
+  url: "https://arxiv.org/abs/2612.21058"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.21058"
+      description: "arXiv identifier"

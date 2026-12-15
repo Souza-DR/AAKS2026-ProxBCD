@@ -57,3 +57,26 @@ the numerical experiments of the article and the results of all runs.
 | `experiments/` | scripts that run the record round of the article, analyze the results and generate the illustration in ``\mathbb{R}^2`` |
 | `results/` | the files produced by these scripts |
 | `docs/` | this documentation |
+
+## Citation
+
+If you use this code or its results, please cite the article (also in `CITATION.cff` at the root of
+the repository):
+
+V. S. Amaral, P. B. Assunção, E. H. M. Krulikovski and D. R. Souza. *A Proximal Block Coordinate
+Descent Method for Composite Multiobjective Optimization in the Hölder Setting*. arXiv:2612.21058,
+2026. [doi:10.48550/arXiv.2612.21058](https://doi.org/10.48550/arXiv.2612.21058)
+
+```bibtex
+@misc{Amaral2026Proximal,
+  title         = {A Proximal Block Coordinate Descent Method for Composite Multiobjective
+                   Optimization in the H{\"o}lder Setting},
+  author        = {Amaral, V. S. and Assun{\c{c}}{\~a}o, P. B. and Krulikovski, E. H. M. and
+                   Souza, D. R.},
+  year          = {2026},
+  eprint        = {2612.21058},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC},
+  doi           = {10.48550/arXiv.2612.21058},
+}
+```
