@@ -21,6 +21,7 @@ function write_results_pages(resdir, srcdir)
                 "`results/", name, "_pp.tex` (pgfplots `\\addplot` commands).\n")
         for l in eachline(joinpath(resdir, name * ".summary.md"))
             startswith(l, "# ") && continue                      # the page has its own title
+            l = replace(l, r"host [^;]*; " => "")              # the machine name is not shown
             println(io, startswith(l, "## ") ? "#" * l : l)
         end
     end

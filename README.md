@@ -1,6 +1,7 @@
 # ProxBCD
 
-[![Documentation](https://img.shields.io/badge/docs-en-blue.svg)](https://souza-dr.github.io/AAKS2026-ProxBCD/)
+[![Documentation](https://img.shields.io/badge/docs-online-blue.svg)](https://souza-dr.github.io/AAKS2026-ProxBCD/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.21058-b31b1b.svg)](https://doi.org/10.48550/arXiv.2612.21058)
 
 Code and results of the numerical experiments of the
 [article](https://doi.org/10.48550/arXiv.2612.21058) by Amaral, Assunção, Krulikovski and Souza,
