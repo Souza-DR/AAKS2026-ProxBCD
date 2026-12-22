@@ -49,4 +49,5 @@ part <i>/<N> finished <date and time> wall <seconds> s
 
 `dirty` is `yes` if there were uncommitted changes in `src/` or `experiments/` when the part
 started. The analysis lists in the summary the machines, the *commits*, the `dirty` values and the
-Julia versions found in the `.meta.txt` files of the round.
+Julia versions found in the `.meta.txt` files of the round. In the files of the record round published
+here, the fields `cpu`, `threads` and `host` were removed.

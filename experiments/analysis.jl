@@ -125,8 +125,8 @@ uniq(re) = unique(String(m.match) for m in eachmatch(re, metatxt))
 
 open(joinpath(RES, NAME * ".summary.md"), "w") do io
     println(io, "# ", NAME, " — ", ALG, " (q = 20) vs ", NOB, " (q = 1)\n")
-    println(io, length(insts), " instances, ", length(rows), " runs; ", join(uniq(r"host \S+"), ", "), "; ",
-            join(uniq(r"commit \S+"), ", "), "; ", join(uniq(r"dirty \S+"), ", "), "; ", join(uniq(r"julia \S+"), ", "), ".\n")
+    prov = filter(!isempty, [join(uniq(re), ", ") for re in (r"host \S+", r"commit \S+", r"dirty \S+", r"julia \S+")])
+    println(io, length(insts), " instances, ", length(rows), " runs; ", join(prov, "; "), ".\n")
     println(io, "Ratios: ProxBCD ÷ ProxGrad, geometric mean over the starting points solved by both ",
             "(per instance), then over the instances; below 1: ProxBCD cheaper.\n")
     println(io, "## By class and version of h (both sizes)\n\n", HEAD)
