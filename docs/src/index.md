@@ -54,7 +54,7 @@ the numerical experiments of the article and the results of all runs.
 | ---: | :--- |
 | `src/` | the `ProxBCD` module: convex term ``h``, subproblems, test problems, the algorithm and the experiment runner |
 | `test/` | tests of the code in `src/` |
-| `experiments/` | scripts that run the record round of the article, analyze the results and generate the illustration in ``\mathbb{R}^2`` |
+| `experiments/` | scripts that run the record round of the article, analyze the results and generate the illustration in ``\mathbb{R}^2`` and the figure of the final points on the Pareto fronts |
 | `results/` | the files produced by these scripts |
 | `docs/` | this documentation |
 

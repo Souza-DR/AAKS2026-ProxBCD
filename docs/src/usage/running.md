@@ -71,6 +71,22 @@ article on the problem of [Blocks of variables](@ref blocks): the trajectories o
 and of `ProxGrad` from eight starting points, the level curves of ``F_1`` and ``F_2``, the box
 ``[-1, 1]^2`` and the Pareto critical set. It runs in seconds.
 
+## The final points on the Pareto fronts
+
+```
+julia --startup-file=no --project=. experiments/fronts.jl record
+```
+
+reads `results/record_part*.csv` and writes `results/record_fronts.tex`, a standalone document
+(pgfplots) with the figure of the article that shows the final points of `ProxBCD` and of `ProxGrad`
+on four convex instances of version V1 with two objectives (`lp_sparse`, `lp_dense`, `lp_blockdiag`
+and `linpow`, first instance of the larger size), together with the Pareto front and a region of
+values of ``F``. No run of the solver is made. The front joins the values of ``F`` at the minimizers
+of ``\lambda F_1 + (1-\lambda)F_2`` for 25 values of ``\lambda\in[0,1]``, computed in the script
+(the instances, the weights and the region are described in its header). It runs in one to two
+minutes and prints, for each instance, the part of the front covered by the final points of each
+method.
+
 ## Tests
 
 ```

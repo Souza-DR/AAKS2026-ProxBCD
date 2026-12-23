@@ -19,6 +19,7 @@ cd AAKS2026-ProxBCD
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. experiments/analysis.jl record      # tables and profiles from results/
 julia --project=. experiments/illustration.jl         # illustration in R²
+julia --project=. experiments/fronts.jl record        # final points on the Pareto fronts
 ```
 
 Running the 38 400 runs again: see [Running the experiments](https://souza-dr.github.io/AAKS2026-ProxBCD/usage/running.html).

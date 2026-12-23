@@ -1,11 +1,12 @@
 # [Numbers of the article](@id paper)
 
-Every number in the experiments section of the article comes from three files, written by the
+Every number in the experiments section of the article comes from four files, written by the
 scripts in `experiments/` from the CSV files of the record round:
 
 - `results/record.summary.md` (`experiments/analysis.jl`): tables in Markdown;
 - `results/record_pp.tex` (`experiments/analysis.jl`): performance profiles;
-- `results/illustration_remark.tex` (`experiments/illustration.jl`): the illustration in ``\mathbb{R}^2``.
+- `results/illustration_remark.tex` (`experiments/illustration.jl`): the illustration in ``\mathbb{R}^2``;
+- `results/record_fronts.tex` (`experiments/fronts.jl`): the final points on the Pareto fronts.
 
 The [Results](../results.md) page shows the summary of the round that is in the repository; what
 each measure means is in [Design of the experiments](@ref design).
@@ -23,11 +24,14 @@ each measure means is in [Design of the experiments](@ref design).
 | table of work ratios by family and version (mean, smallest and largest) | section *By family and version*, columns `work ratio` and `min – max over instances` |
 | ratio over all instances, number of instances below and above 1 | row `all` of section *By class and version of h* |
 | performance profiles [Dolan2002Benchmarking](@cite) (fraction cheapest, within a factor of two, solved) | `record_pp.tex`: comments `% ProxBCD: cheapest …, tau 2 …, solved …` of each group (`all`, `V1`, `V2box`, `V2l1`) and the `\addplot` commands of the curves |
+| problems on which the two methods tie for the smallest work | `record_pp.tex`: `ties for the cheapest` in the comment `% group …` of each group |
 | ratio of the gradients only, ratio of the points where ``F`` is evaluated, ratio of the CPU times | columns `gradient work ratio`, `F evaluations ratio` and `CPU time ratio` of the tables |
 | effect of reusing gradients in the separable class | section *Gradient cache on separable f* |
 | final points: pairs solved by both, nondominated, dominated, relative difference of the ``F_j`` | section *Final points, same starting point, solved by both* |
+| runs of version V2box with a bound of the box active at the final point (none in `ff1`) | section *Version V2box: solved runs with a bound of the box active at the final point* |
 | CPU hours of the round | *Checks*, `CPU hours` |
 | machine, *commit* and Julia version | header of the summary (read from the `.meta.txt` files) |
+| figure of the final points of the two methods on the Pareto front of four instances | `record_fronts.tex` (the figure is this file compiled with `pdflatex`) |
 | illustration of the remark on blockwise criticality | `illustration_remark.tex` |
 
 ## Reproducibility
