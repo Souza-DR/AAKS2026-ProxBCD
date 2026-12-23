@@ -178,6 +178,18 @@ Runs outside the separable class whose two counts differ: 0.
 | ff1 | 1200 | 1175 | 0 | 25 | 0.000764 / 0.00326 |
 | all | 16326 | 16292 | 0 | 34 | 0.0129 / 0.0904 |
 
+## Version V2box: solved runs with a bound of the box active at the final point
+
+| family | solved runs | with an active bound |
+| --- | --- | --- |
+| ff1 | 800 | 0 |
+| holder3 | 797 | 797 |
+| linpow | 1600 | 1600 |
+| lp_blockdiag | 1598 | 1598 |
+| lp_dense | 3200 | 3196 |
+| lp_sparse | 2358 | 2110 |
+| all | 10353 | 9301 |
+
 ## Checks
 
 - statuses of ProxBCD: critical 17202, linesearch 5, max_work 1993

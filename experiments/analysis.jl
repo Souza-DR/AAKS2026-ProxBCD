@@ -87,7 +87,8 @@ function profile_lines(io, label, is, τmax)
     R = profile_ratios(is)
     np = size(R, 1)
     grid = unique(vcat(1.0, exp.(range(0, log(τmax); length=400))))
-    println(io, "% group ", label, ": problems ", np, "; tau max ", τmax)
+    println(io, "% group ", label, ": problems ", np, "; tau max ", τmax, "; ties for the cheapest ",
+            count(p -> all(<=(1 + 1e-12), R[p, :]), 1:np))
     for (s, v) in enumerate(MV)
         ρ(τ) = count(<=(τ * (1 + 1e-12)), R[:, s]) / np
         println(io, "% ", v, ": cheapest ", @sprintf("%.3f", ρ(1.0)), ", tau 2 ", @sprintf("%.3f", ρ(2.0)), ", tau 4 ",
@@ -251,6 +252,15 @@ open(joinpath(RES, NAME * ".summary.md"), "w") do io
         end
         println(io, "| ", c, " | ", na + nq + nn, " | ", nn, " | ", na, " | ", nq, " | ",
                 isempty(dif) ? "—" : @sprintf("%.3g / %.3g", median(dif), quantile(dif, 0.9)), " |")
+    end
+
+    println(io, "\n## Version V2box: solved runs with a bound of the box active at the final point\n")
+    println(io, "| family | solved runs | with an active bound |")
+    println(io, "| --- | --- | --- |")
+    box = [r for r in rows if version(r["instance"]) == "V2box" && ok(r)]
+    for f in vcat(sort(unique(family(r["instance"]) for r in box)), "all")
+        rs = [r for r in box if f == "all" || family(r["instance"]) == f]
+        println(io, "| ", f, " | ", length(rs), " | ", count(r -> num(r, "active_bounds") > 0, rs), " |")
     end
 
     println(io, "\n## Checks\n")
